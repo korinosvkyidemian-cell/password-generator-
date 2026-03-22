@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="uk">
+    <head>
+        <meta charset="UTF-8">
+        <title>Генератор паролів</title>  
+
+      <style>
+            body {
+              background: #0f0f1e; 
+              color: white;     
+              font-family: Arial, sans-serif;
+            }
+
+             button {
+                font-size: 20px;         /* більший текст */
+                font-weight: bold;       /* жирний текст */
+                padding: 15px 30px;      /* більше відступів всередині */
+                border: none;            /* без рамки */
+                border-radius: 12px;     /* закруглені кути */
+                background: linear-gradient(135deg, #0077ff, #00ffcc);
+                color: white;
+                cursor: pointer;         /* курсор-рука */
+                box-shadow: 0 0 15px rgba(0, 255, 255, 0.6);
+                transition: transform 0.2s ease, box-shadow 0.2s ease;
+              }
+
+              button:hover {
+                transform: scale(1.1);   /* збільшується при наведенні */
+                box-shadow: 0 0 25px rgba(0, 255, 255, 1);
+  }
+  
+            .styled-photo {
+                 display: block;
+                 margin: 40px auto;
+                 max-width: 70%;
+                 height: auto;
+                 border-radius: 20px;
+                 padding: 5px;
+                 background: linear-gradient(135deg, #00f5ff, #8a2be2, #ff0080);
+                 background-size: 300% 300%;
+                 animation: gradientShift 5s infinite alternate;
+                 box-shadow: 0 0 25px rgba(0, 255, 255, 0.7),
+                0 0 50px rgba(138, 43, 226, 0.5),
+                0 0 75px rgba(255, 0, 128, 0.3);
+                transition: transform 0.4s ease;
+            }
+
+            #passwordBox { 
+                 font-size: 20px;
+                 font-weight: bold;
+                 padding: 10px;
+                 border: 2px solid #0077ff;
+                 border-radius: 8px;
+                 width: 300px;
+                 margin: 20px auto;
+                 background: #f0f8ff;
+                 color: #333;
+            }
+
+              .styled-photo:hover {
+                  transform: scale(1.08) rotate(1deg);
+                  box-shadow: 0 0 35px rgba(0, 255, 255, 1),
+                  0 0 70px rgba(138, 43, 226, 0.8),
+                  0 0 100px rgba(255, 0, 128, 0.6);
+                }
+
+              @keyframes gradientShift {
+                   0% { background-position: 0% 50%; }
+                 100% { background-position: 100% 50%; }
+                }
+        </style>
+    </head>
+    
+    <body>
+      <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b"alt="Захист паролів" class="styled-photo">
+        <h1>🔐 Надійний генератор паролів</h1>
+        <p>Створюйте унікальні та захищені паролі для своїх акаунтів.  
+            Безпека починається з правильного вибору. 🚀
+        </p>
+
+        <input type="number" id="lengthInput" value="12" min="6" max="32">
+             6 - 32 символи
+        
+        <div id="passwordBox">Натисніть, щоб скопіювати:</div>
+        <button onclick="generatePassword()">Згенерувати</button>
+        <script>
+          function generatePassword() {
+              let numbers = '0123456789'.split('');
+              let lowercase = 'abcdefghijklmnopqrstuvwxyz'.split('');
+              let uppercase = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''); 
+              let symbols = ['!', '@', '#', '$', '%', '^', '&', '*', '(', ')'];
+          
+              // Масив масивів для чергування типів символів
+              let allChars = [numbers, lowercase, uppercase, symbols];
+          
+              // Беремо довжину з input
+              let length = document.getElementById("lengthInput").value;
+          
+              let password = "";
+          
+              for (let i = 0; i < length; i++) {
+                  let charSet = allChars[i % 4]; // чергуємо типи символів
+                  let randomChar = charSet[Math.floor(Math.random() * charSet.length)];
+                  password += randomChar;
+              }
+          
+              // Вивід у HTML
+              document.getElementById("passwordBox").textContent = password;
+          
+              console.log("Ваш пароль: " + password);
+          }
+          </script>
+    </body>
+  </html>        
+                  
+            
+
+
+
+
+
+
+
+
+
+
